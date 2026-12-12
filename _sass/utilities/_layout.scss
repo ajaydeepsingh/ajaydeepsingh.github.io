@@ -3,6 +3,10 @@
    ========================================================================== */
 
 .u-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
     max-width: 72rem; // 620px
     margin-right: auto;
     margin-left: auto;

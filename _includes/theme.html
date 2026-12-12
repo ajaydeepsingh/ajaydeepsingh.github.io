@@ -1,0 +1,34 @@
+<script>
+  (function () {
+    var root = document.documentElement;
+    var storageKey = 'theme';
+    var themeAttribute = 'data-theme';
+    var savedTheme = null;
+
+    try { savedTheme = localStorage.getItem(storageKey); } catch (error) {}
+    var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.setAttribute(themeAttribute, theme);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.querySelector('.c-theme-toggle');
+      if (!toggle) return;
+      var icon = toggle.querySelector('.fa');
+
+      function updateToggle() {
+        var isDark = theme === 'dark';
+        icon.className = isDark ? 'fa fa-sun-o' : 'fa fa-moon-o';
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      toggle.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute(themeAttribute, theme);
+        try { localStorage.setItem(storageKey, theme); } catch (error) {}
+        updateToggle();
+      });
+
+      updateToggle();
+    }, { once: true });
+  }());
+</script>
