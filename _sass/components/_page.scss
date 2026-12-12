@@ -3,7 +3,13 @@
    ========================================================================== */
 
 .c-page {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+}
 
+.c-page__main {
+    flex: 1 0 auto;
 }
 
 .c-page__header {
@@ -31,7 +37,7 @@
 }
 
 .c-page__footer {
-    margin-bottom: 10rem;
+    margin-bottom: 3rem;
     display: -webkit-box;
     display: -webkit-flex;
     display: -ms-flexbox;
